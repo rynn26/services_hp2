@@ -100,7 +100,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   int    get _countSelesai    => _all.where((s) => s.status == ServiceStatus.selesai).length;
   int    get _countDiambil    => _all.where((s) => s.status == ServiceStatus.sudahDiambil).length;
-  double get _totalRevenue    => _all.where((s) => s.status != ServiceStatus.dibatalkan).fold(0, (sum, s) => sum + (s.finalCost ?? s.estimatedCost));
+  double get _totalRevenue    => _all.where((s) => s.status == ServiceStatus.sudahDiambil).fold(0, (sum, s) => sum + (s.finalCost ?? s.estimatedCost));
 
   // ─── Build ────────────────────────────────────────────────────────────────
 

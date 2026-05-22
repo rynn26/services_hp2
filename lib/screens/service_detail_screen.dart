@@ -391,18 +391,19 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                     ),
                   ),
                 const SizedBox(width: 12),
-                OutlinedButton.icon(
-                  onPressed: () => WhatsappService.notifikasiSiapDiambil(
-                    phone: _service.customerPhone,
-                    customerName: _service.customerName,
-                    deviceBrand: _service.deviceBrand,
-                    deviceType: _service.deviceType,
-                    invoiceNumber: _service.invoiceNumber,
+                if (_service.status != ServiceStatus.dibatalkan)
+                  OutlinedButton.icon(
+                    onPressed: () => WhatsappService.notifikasiSiapDiambil(
+                      phone: _service.customerPhone,
+                      customerName: _service.customerName,
+                      deviceBrand: _service.deviceBrand,
+                      deviceType: _service.deviceType,
+                      invoiceNumber: _service.invoiceNumber,
+                    ),
+                    icon: const Icon(Icons.chat, color: Color(0xFF25D366)),
+                    label: const Text('WA', style: TextStyle(color: Color(0xFF25D366))),
+                    style: OutlinedButton.styleFrom(side: const BorderSide(color: Color(0xFF25D366)), padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
                   ),
-                  icon: const Icon(Icons.chat, color: Color(0xFF25D366)),
-                  label: const Text('WA', style: TextStyle(color: Color(0xFF25D366))),
-                  style: OutlinedButton.styleFrom(side: const BorderSide(color: Color(0xFF25D366)), padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-                ),
               ]),
               const SizedBox(height: 10),
               // Tombol Batalkan — hanya muncul jika belum dibatalkan

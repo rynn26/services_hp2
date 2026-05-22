@@ -55,6 +55,7 @@ class DatabaseService {
         .from('services')
         .select()
         .neq('status', ServiceStatus.sudahDiambil.key)
+        .neq('status', ServiceStatus.dibatalkan.key)
         .order('created_at', ascending: false);
     return (data as List).map((m) => ServiceModel.fromMap(m)).toList();
   }
@@ -102,7 +103,8 @@ class DatabaseService {
     final data = await _client
         .from('services')
         .select('status')
-        .neq('status', ServiceStatus.sudahDiambil.key);
+        .neq('status', ServiceStatus.sudahDiambil.key)
+        .neq('status', ServiceStatus.dibatalkan.key);
     final counts = <String, int>{};
     for (final row in (data as List)) {
       final s = row['status'] as String;

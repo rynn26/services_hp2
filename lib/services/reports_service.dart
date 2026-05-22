@@ -99,7 +99,8 @@ class ReportsService {
   /// Jumlah servis per status bulan ini
   static Future<Map<String, int>> getMonthlyStatusCounts() async {
     final now   = WibTimeHelper.now();
-    final start = DateTime(now.year, now.month, 1).toIso8601String();
+    final offset = WibTimeHelper.current.offsetString;
+    final start = '${now.year}-${now.month.toString().padLeft(2,'0')}-01T00:00:00$offset';
 
     final data = await _client
         .from('services')
@@ -117,7 +118,8 @@ class ReportsService {
   /// Total servis bulan ini (semua status)
   static Future<int> getMonthlyServiceCount() async {
     final now   = WibTimeHelper.now();
-    final start = DateTime(now.year, now.month, 1).toIso8601String();
+    final offset = WibTimeHelper.current.offsetString;
+    final start = '${now.year}-${now.month.toString().padLeft(2,'0')}-01T00:00:00$offset';
     final data  = await _client
         .from('services')
         .select('id')
@@ -128,7 +130,8 @@ class ReportsService {
   /// Teknisi paling banyak handle servis bulan ini
   static Future<String> getTopTechnician() async {
     final now   = WibTimeHelper.now();
-    final start = DateTime(now.year, now.month, 1).toIso8601String();
+    final offset = WibTimeHelper.current.offsetString;
+    final start = '${now.year}-${now.month.toString().padLeft(2,'0')}-01T00:00:00$offset';
 
     final data = await _client
         .from('services')

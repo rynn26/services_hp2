@@ -21,23 +21,27 @@ class ServiceProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
 
-  // Hanya servis yang belum diambil
+  // Servis aktif: kecualikan yang sudah diambil dan yang dibatalkan
   List<ServiceModel> get aktifServices =>
-      _services.where((s) => s.status != ServiceStatus.sudahDiambil).toList();
+      _services.where((s) =>
+        s.status != ServiceStatus.sudahDiambil &&
+        s.status != ServiceStatus.dibatalkan
+      ).toList();
 
   // Statistik Dashboard
   int get totalTodayServices {
     final today = WibTimeHelper.now();
     return _services.where((s) {
       try {
-        final created = DateTime.parse(s.createdAt);
+        // Konversi ke timezone lokal sebelum membandingkan tanggal
+        final created = WibTimeHelper.toLocal(DateTime.parse(s.createdAt));
         return created.year == today.year && created.month == today.month && created.day == today.day;
       } catch (_) { return false; }
     }).length;
   }
 
   int get selesaiCount       => _services.where((s) => s.status == ServiceStatus.selesai).length;
-  int get belumDiambilCount  => _services.where((s) => s.status == ServiceStatus.selesai).length; // selesai tapi belum diambil
+  int get belumDiambilCount  => _services.where((s) => s.status == ServiceStatus.selesai).length; // selesai tapi belum diambil (siap diambil)
   int get menungguCount      => _services.where((s) => s.status == ServiceStatus.menungguPengecekan || s.status == ServiceStatus.menungguSparepart).length;
   int get sedangDiperbaikiCount => _services.where((s) => s.status == ServiceStatus.sedangDiperbaiki).length;
 

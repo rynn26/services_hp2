@@ -122,11 +122,27 @@ class _UpdateServiceScreenState extends State<UpdateServiceScreen> {
   }
 
   Future<void> _removePart(ServiceSparePartModel part) async {
-    // Jika part sudah ada di database, kita perlu konfirmasi atau langsung hapus
-    // Untuk saat ini kita simpan semua saat menekan "Simpan Update"
-    setState(() {
-      _usedParts.remove(part);
-    });
+    // Tampilkan konfirmasi sebelum hapus
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text('Hapus Sparepart?'),
+        content: Text('Hapus "${part.partName}" dari daftar?'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.red, foregroundColor: Colors.white),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (confirm == true && mounted) {
+      setState(() {
+        _usedParts.remove(part);
+      });
+    }
   }
 
   Future<void> _save() async {
